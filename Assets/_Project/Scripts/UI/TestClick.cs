@@ -6,14 +6,8 @@ using UnityEngine.UI;
 
 public class TestClick : MonoBehaviour
 {
-    public Button button;
-    public void OnEnable()
+    private void Start()
     {
-        button.onClick.AddListener(OnClick);
-    }
-
-    public void OnClick()
-    {
-        Debug.Log("OnClick");
+        
     }
 }
