@@ -7,9 +7,14 @@ using UnityEngine.UI;
 
 public class TestClick : MonoBehaviour
 {
-    
+    private Button btn;
+
     private void Start()
     {
-        this.gameObject.GetComponent<TextMeshProUGUI>().text = "生命值Click";
+        btn = GetComponent<Button>();
+        btn.onClick.AddListener
+        (
+            () => { Debug.Log("!!"); }
+        );
     }
 }
