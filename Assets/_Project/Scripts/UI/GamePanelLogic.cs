@@ -35,6 +35,12 @@ public class GamePanelLogic : MonoBehaviour
 
     private void OnDisable()
     {
+        if (this != Instance)
+        {
+            return;
+        }
+
         fireButton.onClick.RemoveAllListeners();
+        Instance = null;
     }
 }

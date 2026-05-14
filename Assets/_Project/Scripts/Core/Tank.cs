@@ -8,7 +8,8 @@ public class Tank : MonoBehaviour
 {
     public Transform emissionPoint;
     public PoolAPI poolAPI;
-
+    public AudioClip fireSound;
+    
     private void OnEnable()
     {
         if (GamePanelLogic.Instance != null)
@@ -24,6 +25,7 @@ public class Tank : MonoBehaviour
     public void Fire()
     {
         poolAPI.GetItem(emissionPoint.position, emissionPoint.rotation);
+        AudioManager.Instance.PlaySound(fireSound);
     }
 
     private void OnDisable()
