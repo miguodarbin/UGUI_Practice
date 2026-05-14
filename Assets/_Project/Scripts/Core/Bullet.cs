@@ -6,14 +6,19 @@ using UnityEngine;
 public class Bullet : MonoBehaviour
 {
     public float speed = 5;
-
-    private void Awake()
-    {
-        Destroy(this.gameObject, 3f);
-    }
+    public float lifetime = 3f;
+    private float timer;
 
     private void Update()
     {
+        timer += Time.deltaTime;
+        if (timer >= lifetime)
+        {
+            this.transform.position = Vector3.zero;
+            timer = 0;
+            Pool.Instance.ReleaseItem(this.gameObject);
+        }
+
         this.transform.Translate(Vector3.forward * (speed * Time.deltaTime));
     }
 }

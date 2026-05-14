@@ -5,6 +5,9 @@ using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.UI;
 
+/// <summary>
+/// 主要处理GamePanel的逻辑，并且这个类在Script Execution Order里已经把顺序调前了，确保Awake能初始化完实例
+/// </summary>
 public class GamePanelLogic : MonoBehaviour
 {
     public static GamePanelLogic Instance { get; private set; }
@@ -22,16 +25,13 @@ public class GamePanelLogic : MonoBehaviour
     }
 
     public Button fireButton;
-    
+
     public UnityAction onFireButtonClicked;
 
     private void OnEnable()
     {
         fireButton.onClick.AddListener(() => { onFireButtonClicked?.Invoke(); });
     }
-
-    
-
 
     private void OnDisable()
     {

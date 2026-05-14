@@ -8,6 +8,7 @@ public class Tank : MonoBehaviour
 {
     public GameObject bulletPrefab;
     public Transform emissionPoint;
+    public Pool pool;
 
     private void OnEnable()
     {
@@ -24,7 +25,7 @@ public class Tank : MonoBehaviour
 
     public void Fire()
     {
-        Instantiate(bulletPrefab, emissionPoint.position, emissionPoint.rotation);
+        pool.GetItem(emissionPoint.position, emissionPoint.rotation);
     }
 
     private void OnDisable()
