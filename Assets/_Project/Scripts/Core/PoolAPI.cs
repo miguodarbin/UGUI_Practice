@@ -63,6 +63,12 @@ public class PoolAPI : MonoBehaviour
 
     private void OnDestroy()
     {
+        if (Instance != this)
+        {
+            return;
+        }
+
         bulletPool.Clear();
+        Instance = null;
     }
 }
