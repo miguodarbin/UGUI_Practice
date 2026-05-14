@@ -6,9 +6,8 @@ using UnityEngine;
 
 public class Tank : MonoBehaviour
 {
-    public GameObject bulletPrefab;
     public Transform emissionPoint;
-    public Pool pool;
+    public PoolAPI poolAPI;
 
     private void OnEnable()
     {
@@ -20,12 +19,11 @@ public class Tank : MonoBehaviour
         {
             Debug.Log("GamePanelLogic.Instance == null");
         }
-
     }
 
     public void Fire()
     {
-        pool.GetItem(emissionPoint.position, emissionPoint.rotation);
+        poolAPI.GetItem(emissionPoint.position, emissionPoint.rotation);
     }
 
     private void OnDisable()

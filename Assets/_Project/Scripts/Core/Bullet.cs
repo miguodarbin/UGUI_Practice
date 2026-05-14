@@ -16,7 +16,7 @@ public class Bullet : MonoBehaviour
         {
             this.transform.position = Vector3.zero;
             timer = 0;
-            Pool.Instance.ReleaseItem(this.gameObject);
+            PoolAPI.Instance.bulletPool.Release(this.gameObject);
         }
 
         this.transform.Translate(Vector3.forward * (speed * Time.deltaTime));

@@ -618,6 +618,7 @@ GameObject:
   - component: {fileID: 1313894925}
   - component: {fileID: 1322485700}
   - component: {fileID: 1322485701}
+  - component: {fileID: 1322485702}
   m_Layer: 0
   m_Name: Tank
   m_TagString: Untagged
@@ -917,10 +918,23 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 481c2a55420d15a4e9d30eaaed376433, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  bulletPrefab: {fileID: 6600066550896164114, guid: 4745daa10e049d440b33e9663aede587, type: 3}
   emissionPoint: {fileID: 1492801379}
-  pool: {fileID: 1322485701}
+  poolAPI: {fileID: 1322485702}
 --- !u!114 &1322485701
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1308804617}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ee7faa11405369041b3540ba03820ed1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  bulletPrefab: {fileID: 6600066550896164114, guid: 4745daa10e049d440b33e9663aede587, type: 3}
+  bulletCount: 10
+--- !u!114 &1322485702
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -929,11 +943,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 1308804617}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ee7faa11405369041b3540ba03820ed1, type: 3}
+  m_Script: {fileID: 11500000, guid: d0ef6cfeef4883745806727cac41b2a6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   bulletPrefab: {fileID: 6600066550896164114, guid: 4745daa10e049d440b33e9663aede587, type: 3}
-  bulletCount: 10
 --- !u!1 &1370037950
 GameObject:
   m_ObjectHideFlags: 0
