@@ -7,7 +7,6 @@ public class AudioManager : MonoBehaviour
 {
     public static AudioManager Instance { get; private set; }
     public AudioSource audioSource;
-    public float volume = 1.0f;
     private GamePanelLogic gamePanelLogic;
 
     private void OnMusicToggleChanged(bool state)
@@ -27,11 +26,17 @@ public class AudioManager : MonoBehaviour
         if (Instance == null)
         {
             Instance = this;
+            FirstInit();
         }
         else
         {
             Destroy(gameObject);
         }
+    }
+
+    private void FirstInit()
+    {
+        ChangeMusicVolume(GameData.MusicVolume);
     }
 
     private void OnEnable()
@@ -41,16 +46,12 @@ public class AudioManager : MonoBehaviour
         if (gamePanelLogic != null)
         {
             gamePanelLogic.onMusicToggleChanged += OnMusicToggleChanged;
+            GameData.OnMusicVolumeChanged += ChangeMusicVolume;
         }
         else
         {
             Debug.LogError("GamePanelLogic.Instance == null");
         }
-    }
-
-    public void PlaySound(AudioClip clip)
-    {
-        audioSource.PlayOneShot(clip);
     }
 
     private void OnDisable()
@@ -61,6 +62,18 @@ public class AudioManager : MonoBehaviour
         }
 
         gamePanelLogic = null;
+    }
+
+
+    public void PlaySound(AudioClip clip)
+    {
+        audioSource.PlayOneShot(clip);
+    }
+
+
+    private void ChangeMusicVolume(float volume)
+    {
+        audioSource.volume = volume;
     }
 
     private void OnDestroy()

@@ -22,4 +22,19 @@ public static class GameData
     }
 
     public static Action<string> OnPlayerNameChanged;
+
+
+    private static float musicVolume = 1.0f;
+
+    public static float MusicVolume
+    {
+        get => musicVolume;
+        set
+        {
+            musicVolume = value;
+            OnMusicVolumeChanged?.Invoke(value);
+        }
+    }
+
+    public static Action<float> OnMusicVolumeChanged;
 }

@@ -17,6 +17,7 @@ public class GamePanelLogic : MonoBehaviour
     public Toggle musicToggle;
     public Button changeNameButton;
     public TextMeshProUGUI playerName;
+    public Slider musicSlider;
 
     public UnityAction onFireButtonClicked;
     public UnityAction<bool> onMusicToggleChanged;
@@ -36,7 +37,8 @@ public class GamePanelLogic : MonoBehaviour
 
     private void FirstInit()
     {
-        OnNameDateChanged(GameData.PlayerName);
+        playerName.SetText(GameData.PlayerName);
+        musicSlider.value = GameData.MusicVolume;
     }
 
     private void OnEnable()
@@ -45,6 +47,7 @@ public class GamePanelLogic : MonoBehaviour
         musicToggle.onValueChanged.AddListener(OnMusicToggleValueChanged);
         changeNameButton.onClick.AddListener(OnChangeNameButtonClicked);
         GameData.OnPlayerNameChanged += OnNameDateChanged;
+        musicSlider.onValueChanged.AddListener(OnMusicSliderValueChanged);
     }
 
     private void OnDisable()
@@ -53,8 +56,13 @@ public class GamePanelLogic : MonoBehaviour
         musicToggle.onValueChanged.RemoveListener(OnMusicToggleValueChanged);
         changeNameButton.onClick.RemoveListener(OnChangeNameButtonClicked);
         GameData.OnPlayerNameChanged -= OnNameDateChanged;
+        musicSlider.onValueChanged.RemoveListener(OnMusicSliderValueChanged);
     }
 
+    private void OnMusicSliderValueChanged(float value)
+    {
+        GameData.MusicVolume = value;
+    }
 
     private void OnChangeNameButtonClicked()
     {
