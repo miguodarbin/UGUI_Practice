@@ -15,7 +15,6 @@ public static class GameData
         {
             if (playerName != value && value != "")
             {
-                Debug.Log(value);
                 playerName = value;
                 OnPlayerNameChanged?.Invoke(value);
             }
