@@ -57,11 +57,5 @@ public class CameraController : MonoBehaviour
         transform.rotation = Quaternion.Slerp(transform.rotation, resultCameraRotation_World, cameraDamp);
     }
 
-    private void OnGUI()
-    {
-        GUIStyle style = new GUIStyle();
-        style.fontSize = 40;
-        GUI.Label(new Rect(10, 10, 100, 100), "cameraWorldDirection" + cameraDirection_World, style);
-        //GUI.Label(new Rect(10, 210, 100, 100), "playerToTargetWorldDirection " + playerToTargetWorldDirection, style);
-    }
+   
 }

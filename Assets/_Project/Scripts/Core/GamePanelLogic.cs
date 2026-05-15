@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.UI;
@@ -12,11 +13,20 @@ public class GamePanelLogic : MonoBehaviour
 {
     public static GamePanelLogic Instance { get; private set; }
 
+    public Button fireButton;
+    public Toggle musicToggle;
+    public Button changeNameButton;
+    public TextMeshProUGUI playerName;
+
+    public UnityAction onFireButtonClicked;
+    public UnityAction<bool> onMusicToggleChanged;
+
     private void Awake()
     {
         if (Instance == null)
         {
             Instance = this;
+            FirstInit();
         }
         else
         {
@@ -24,23 +34,31 @@ public class GamePanelLogic : MonoBehaviour
         }
     }
 
-    public Button fireButton;
-    public Toggle musicToggle;
-
-
-    public UnityAction onFireButtonClicked;
-    public UnityAction<bool> onMusicToggleChanged;
+    private void FirstInit()
+    {
+        OnNameDateChanged(GameData.PlayerName);
+    }
 
     private void OnEnable()
     {
         fireButton.onClick.AddListener(OnFireButtonClicked);
         musicToggle.onValueChanged.AddListener(OnMusicToggleValueChanged);
+        changeNameButton.onClick.AddListener(OnChangeNameButtonClicked);
+        GameData.OnPlayerNameChanged += OnNameDateChanged;
     }
 
     private void OnDisable()
     {
         fireButton.onClick.RemoveListener(OnFireButtonClicked);
         musicToggle.onValueChanged.RemoveListener(OnMusicToggleValueChanged);
+        changeNameButton.onClick.RemoveListener(OnChangeNameButtonClicked);
+        GameData.OnPlayerNameChanged -= OnNameDateChanged;
+    }
+
+
+    private void OnChangeNameButtonClicked()
+    {
+        UIManager.Instance.allPanel["ChangeNamePanel"].SetActive(true);
     }
 
     private void OnFireButtonClicked()
@@ -51,6 +69,11 @@ public class GamePanelLogic : MonoBehaviour
     private void OnMusicToggleValueChanged(bool state)
     {
         onMusicToggleChanged?.Invoke(state);
+    }
+
+    private void OnNameDateChanged(string date)
+    {
+        playerName.SetText(GameData.PlayerName);
     }
 
     private void OnDestroy()
