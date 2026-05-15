@@ -18,7 +18,7 @@ public class Tank : MonoBehaviour
         }
         else
         {
-            Debug.Log("GamePanelLogic.Instance == null");
+            Debug.LogError("GamePanelLogic.Instance == null");
         }
     }
 

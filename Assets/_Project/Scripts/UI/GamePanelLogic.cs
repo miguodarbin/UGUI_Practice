@@ -33,18 +33,33 @@ public class GamePanelLogic : MonoBehaviour
 
     private void OnEnable()
     {
-        fireButton.onClick.AddListener(() => { onFireButtonClicked?.Invoke(); });
-        musicToggle.onValueChanged.AddListener(state => { onMusicToggleChanged?.Invoke(state); });
+        fireButton.onClick.AddListener(OnFireButtonClicked);
+        musicToggle.onValueChanged.AddListener(OnMusicToggleValueChanged);
     }
 
     private void OnDisable()
+    {
+        fireButton.onClick.RemoveListener(OnFireButtonClicked);
+        musicToggle.onValueChanged.RemoveListener(OnMusicToggleValueChanged);
+    }
+
+    private void OnFireButtonClicked()
+    {
+        onFireButtonClicked?.Invoke();
+    }
+
+    private void OnMusicToggleValueChanged(bool state)
+    {
+        onMusicToggleChanged?.Invoke(state);
+    }
+
+    private void OnDestroy()
     {
         if (this != Instance)
         {
             return;
         }
 
-        fireButton.onClick.RemoveAllListeners();
         Instance = null;
     }
 }
