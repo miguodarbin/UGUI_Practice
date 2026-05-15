@@ -25,12 +25,16 @@ public class GamePanelLogic : MonoBehaviour
     }
 
     public Button fireButton;
+    public Toggle musicToggle;
+
 
     public UnityAction onFireButtonClicked;
+    public UnityAction<bool> onMusicToggleChanged;
 
     private void OnEnable()
     {
         fireButton.onClick.AddListener(() => { onFireButtonClicked?.Invoke(); });
+        musicToggle.onValueChanged.AddListener(state => { onMusicToggleChanged?.Invoke(state); });
     }
 
     private void OnDisable()
