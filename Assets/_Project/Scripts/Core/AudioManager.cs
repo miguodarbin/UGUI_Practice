@@ -40,7 +40,6 @@ public class AudioManager : MonoBehaviour
 
     private void OnEnable()
     {
-        
         if (GamePanelLogic.Instance != null)
         {
             GamePanelLogic.Instance.onMusicToggleChanged += OnMusicToggleChanged;
@@ -67,7 +66,7 @@ public class AudioManager : MonoBehaviour
 
             yield return null;
         }
-        
+
 
         GamePanelLogic.Instance.onMusicToggleChanged += OnMusicToggleChanged;
         GameData.OnMusicVolumeChanged += ChangeMusicVolume;
@@ -75,7 +74,10 @@ public class AudioManager : MonoBehaviour
 
     private void OnDisable()
     {
-        GamePanelLogic.Instance.onMusicToggleChanged -= OnMusicToggleChanged;
+        if (GamePanelLogic.Instance != null)
+        {
+            GamePanelLogic.Instance.onMusicToggleChanged -= OnMusicToggleChanged;
+        }
     }
 
 

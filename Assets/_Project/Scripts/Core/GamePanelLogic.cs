@@ -19,6 +19,9 @@ public class GamePanelLogic : MonoBehaviour
     public TextMeshProUGUI playerName;
     public Slider musicSlider;
     public Button openBag;
+    public TMP_Dropdown dropdown;
+
+    public Light mainLight;
 
     public UnityAction onFireButtonClicked;
     public UnityAction<bool> onMusicToggleChanged;
@@ -50,6 +53,7 @@ public class GamePanelLogic : MonoBehaviour
         GameData.OnPlayerNameChanged += OnNameDateChanged;
         musicSlider.onValueChanged.AddListener(OnMusicSliderValueChanged);
         openBag.onClick.AddListener(OnOpenBagClicked);
+        dropdown.onValueChanged.AddListener(OnDropDownValueChanged);
     }
 
     private void OnDisable()
@@ -60,6 +64,24 @@ public class GamePanelLogic : MonoBehaviour
         GameData.OnPlayerNameChanged -= OnNameDateChanged;
         musicSlider.onValueChanged.RemoveListener(OnMusicSliderValueChanged);
         openBag.onClick.RemoveListener(OnOpenBagClicked);
+        dropdown.onValueChanged.RemoveListener(OnDropDownValueChanged);
+    }
+
+    private void OnDropDownValueChanged(int value)
+    {
+        if (value == 1)
+        {
+            mainLight.transform.eulerAngles = new Vector3(-20, 0, 0);
+        }
+
+        else if (value == 0)
+        {
+            mainLight.transform.eulerAngles = new Vector3(90, 0, 0);
+        }
+        else
+        {
+            Debug.Log("?");
+        }
     }
 
     private void OnOpenBagClicked()
