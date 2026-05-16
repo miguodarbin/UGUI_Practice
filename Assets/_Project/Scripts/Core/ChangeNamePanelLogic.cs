@@ -50,12 +50,4 @@ public class ChangeNamePanelLogic : MonoBehaviour
         nameInputField.text = null;
         UIManager.Instance.allPanel["ChangeNamePanel"].SetActive(false);
     }
-
-    private void OnGUI()
-    {
-        GUIStyle style = new GUIStyle();
-        style.fontSize = 40;
-        GUI.Label(new Rect(10, 10, 100, 100), "nameInputField.text" + nameInputField.text, style);
-        //GUI.Label(new Rect(10, 210, 100, 100), "playerToTargetWorldDirection " + playerToTargetWorldDirection, style);
-    }
 }

@@ -23,6 +23,7 @@ public class UIManager : MonoBehaviour
 
     private void Start()
     {
+        cacheResolution = new Vector2(Screen.width, Screen.height);
         allPanel["GamePanel"]?.SetActive(true);
     }
 
@@ -38,6 +39,24 @@ public class UIManager : MonoBehaviour
         }
     }
 
+
+    private Vector2 cacheResolution;
+
+    private void Update()
+    {
+        if (cacheResolution.x != Screen.width || cacheResolution.y != Screen.height)
+        {
+            cacheResolution.x = Screen.width;
+            cacheResolution.y = Screen.height;
+            StartCoroutine(RefeshBagItems());
+        }
+    }
+
+    IEnumerator RefeshBagItems()
+    {
+        yield return null;
+        BagPanelLogic.Instance.RefeshItemPos();
+    }
 
     /// <summary>
     /// 无论失活与否，查找传入对象的所有字对象，看看是否和targetTag匹配

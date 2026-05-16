@@ -13,7 +13,7 @@ public static class GameData
         get => playerName;
         set
         {
-            if (playerName != value && value != "")
+            if (playerName != value && !string.IsNullOrEmpty(value))
             {
                 playerName = value;
                 OnPlayerNameChanged?.Invoke(value);
