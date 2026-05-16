@@ -7,7 +7,6 @@ public class AudioManager : MonoBehaviour
 {
     public static AudioManager Instance { get; private set; }
     public AudioSource audioSource;
-    private GamePanelLogic gamePanelLogic;
 
     private void OnMusicToggleChanged(bool state)
     {
@@ -41,27 +40,42 @@ public class AudioManager : MonoBehaviour
 
     private void OnEnable()
     {
-        gamePanelLogic = GamePanelLogic.Instance;
-
-        if (gamePanelLogic != null)
+        
+        if (GamePanelLogic.Instance != null)
         {
-            gamePanelLogic.onMusicToggleChanged += OnMusicToggleChanged;
+            GamePanelLogic.Instance.onMusicToggleChanged += OnMusicToggleChanged;
             GameData.OnMusicVolumeChanged += ChangeMusicVolume;
         }
         else
         {
-            Debug.LogError("GamePanelLogic.Instance == null");
+            StartCoroutine(SubscribeDelay());
         }
+    }
+
+    private int timer = 0;
+
+    IEnumerator SubscribeDelay()
+    {
+        while (GamePanelLogic.Instance == null)
+        {
+            timer++;
+            if (timer >= 1000)
+            {
+                Debug.LogError("超时");
+                break;
+            }
+
+            yield return null;
+        }
+        
+
+        GamePanelLogic.Instance.onMusicToggleChanged += OnMusicToggleChanged;
+        GameData.OnMusicVolumeChanged += ChangeMusicVolume;
     }
 
     private void OnDisable()
     {
-        if (gamePanelLogic != null)
-        {
-            gamePanelLogic.onMusicToggleChanged -= OnMusicToggleChanged;
-        }
-
-        gamePanelLogic = null;
+        GamePanelLogic.Instance.onMusicToggleChanged -= OnMusicToggleChanged;
     }
 
 
