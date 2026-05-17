@@ -2,16 +2,18 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Events;
 using UnityEngine.UI;
 
 public class PlayerHealth_DirectCall : MonoBehaviour
 {
-    [SerializeField] private HpBar_DirectCall hpBar;
     private int currentHp = 100;
+
+    public UnityAction<int> onHpChange;
 
     private void Start()
     {
-        hpBar.SetHpBarHp(100);
+        onHpChange.Invoke(currentHp);
         Debug.Log("玩家初始血量：" + currentHp);
     }
 
@@ -27,7 +29,7 @@ public class PlayerHealth_DirectCall : MonoBehaviour
     {
         currentHp -= damage;
         currentHp = Mathf.Clamp(currentHp, 0, 100);
-        hpBar.SetHpBarHp(currentHp);
+        onHpChange.Invoke(currentHp);
         Debug.Log("玩家受到伤害，当前真实血量：" + currentHp);
     }
 }

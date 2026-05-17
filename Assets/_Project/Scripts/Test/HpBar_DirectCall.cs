@@ -6,6 +6,8 @@ using UnityEngine.UI;
 
 public class HpBar_DirectCall : MonoBehaviour
 {
+    public PlayerHealth_DirectCall playerHealth;
+    
     private Slider hpBar;
     private void Awake()
     {
@@ -13,6 +15,16 @@ public class HpBar_DirectCall : MonoBehaviour
         hpBar.maxValue = 100;
         hpBar.minValue = 0;
         hpBar.value = 100;
+    }
+
+    private void OnEnable()
+    {
+        playerHealth.onHpChange += SetHpBarHp;
+    }
+
+    private void OnDisable()
+    {
+        playerHealth.onHpChange -= SetHpBarHp;
     }
 
     public void SetHpBarHp(int value)

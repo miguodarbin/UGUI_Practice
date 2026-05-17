@@ -396,7 +396,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d17d1e6af444f5943a625152051197a9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  hpBar: {fileID: 2038533655}
 --- !u!4 &947660475
 Transform:
   m_ObjectHideFlags: 0
@@ -872,6 +871,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1d5edff80f9aa1f4d8c9355fcd44ae36, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  playerHealth: {fileID: 947660474}
 --- !u!114 &2038533656
 MonoBehaviour:
   m_ObjectHideFlags: 0
