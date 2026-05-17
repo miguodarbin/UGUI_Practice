@@ -44,11 +44,16 @@ public class UIManager : MonoBehaviour
 
     private void Update()
     {
-        if (cacheResolution.x != Screen.width || cacheResolution.y != Screen.height)
+        if (BagPanelLogic.Instance != null)
         {
-            cacheResolution.x = Screen.width;
-            cacheResolution.y = Screen.height;
-            StartCoroutine(RefeshBagItems());
+            if (cacheResolution.x != Screen.width || cacheResolution.y != Screen.height)
+            {
+                cacheResolution.x = Screen.width;
+                cacheResolution.y = Screen.height;
+
+
+                StartCoroutine(RefeshBagItems());
+            }
         }
     }
 
