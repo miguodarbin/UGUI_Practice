@@ -4,7 +4,9 @@ using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
+
 
 /// <summary>
 /// 主要处理GamePanel的逻辑，并且这个类在Script Execution Order里已经把顺序调前了，确保Awake能初始化完实例
@@ -20,11 +22,25 @@ public class GamePanelLogic : MonoBehaviour
     public Slider musicSlider;
     public Button openBag;
     public TMP_Dropdown dropdown;
+    public TextMeshProUGUI hpLabel;
+    public HoldPressLogic holdPressLogic;
+
+    public Image image;
+    private bool isHold = false;
+    private float allTimer = 0;
+    private float holdTime = 0;
+    private float holdTimeMax = 4;
+
 
     public Light mainLight;
 
     public UnityAction onFireButtonClicked;
     public UnityAction<bool> onMusicToggleChanged;
+
+    public Tank tank;
+    public EventTrigger testTrigger;
+    private EventTrigger.Entry upEntry;
+
 
     private void Awake()
     {
@@ -42,7 +58,10 @@ public class GamePanelLogic : MonoBehaviour
     private void FirstInit()
     {
         playerName.SetText(GameData.PlayerName);
-        musicSlider.value = GameData.MusicVolume;
+        musicSlider.value = GameData.MusicVolume; 
+        upEntry = new EventTrigger.Entry();
+        upEntry.eventID = EventTriggerType.PointerUp;
+        upEntry.callback.AddListener(OnTestTriggerUp);
     }
 
     private void OnEnable()
@@ -54,6 +73,12 @@ public class GamePanelLogic : MonoBehaviour
         musicSlider.onValueChanged.AddListener(OnMusicSliderValueChanged);
         openBag.onClick.AddListener(OnOpenBagClicked);
         dropdown.onValueChanged.AddListener(OnDropDownValueChanged);
+        tank.onHpChange += OnHpChange;
+        holdPressLogic.onPointerUp += OnPointerUp;
+        holdPressLogic.onPointerDown += OnPointerDown;
+
+
+        testTrigger.triggers.Add(upEntry);
     }
 
     private void OnDisable()
@@ -65,6 +90,69 @@ public class GamePanelLogic : MonoBehaviour
         musicSlider.onValueChanged.RemoveListener(OnMusicSliderValueChanged);
         openBag.onClick.RemoveListener(OnOpenBagClicked);
         dropdown.onValueChanged.RemoveListener(OnDropDownValueChanged);
+        tank.onHpChange -= OnHpChange;
+        holdPressLogic.onPointerUp -= OnPointerUp;
+        holdPressLogic.onPointerDown -= OnPointerDown;
+        testTrigger.triggers.Remove(upEntry);
+    }
+
+    //用EventTrigger去管理UI对象的交互事件给到外部监听这个交互事件的函数参数是 基类BaseEventData
+    //因为StandaloneInputModule给到的数据确实是子类的EventData比如PointerEventData，但包装这个EventData不能直接用PointerEventData
+    //不然的话，这个包装就不能装别的了，比如要还装Axis的EventData等等，所以弄个基类作为包装，让调用者自己去转换成需要用的子类型
+
+
+    public void OnTestTriggerUp(BaseEventData eventData)
+    {
+        var eventdata = eventData as PointerEventData;
+        Debug.Log($"代码添加{eventdata.position}");
+    }
+
+
+    // public void OnTestTriggerEnter(BaseEventData eventData)
+    // {
+    //     var eventdata = eventData as PointerEventData;
+    //     Debug.Log($"面板拖拽{eventdata.position}");
+    // }
+
+    public void OnPointerDown()
+    {
+        isHold = true;
+    }
+
+    public void OnPointerUp()
+    {
+        isHold = false;
+        allTimer = 0;
+        holdTime = 0;
+        image.fillAmount = 0;
+    }
+
+    private void Update()
+    {
+        if (isHold)
+        {
+            allTimer += Time.deltaTime;
+            JudgeHoldTime();
+        }
+    }
+
+    private void JudgeHoldTime()
+    {
+        if (allTimer > 0.2f)
+        {
+            image.fillAmount = holdTime / holdTimeMax;
+            holdTime += Time.deltaTime;
+            if (holdTime >= holdTimeMax)
+            {
+                tank.addHp(10);
+                holdTime = 0;
+            }
+        }
+    }
+
+    private void OnHpChange(int value)
+    {
+        hpLabel.SetText($"HP:{value}");
     }
 
     private void OnDropDownValueChanged(int value)

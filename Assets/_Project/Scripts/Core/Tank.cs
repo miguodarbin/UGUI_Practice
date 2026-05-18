@@ -3,12 +3,44 @@ using System.Collections;
 using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.Events;
 
 public class Tank : MonoBehaviour
 {
     public Transform emissionPoint;
     public PoolAPI poolAPI;
     public AudioClip fireSound;
+
+    private int hp = 100;
+    public event UnityAction<int> onHpChange;
+
+    public int Hp
+    {
+        get { return hp; }
+        set
+        {
+            hp = Mathf.Clamp(value, 0, 120);
+            onHpChange.Invoke(hp);
+        }
+    }
+
+    private void Update()
+    {
+        if (Input.GetMouseButtonDown(1))
+        {
+            TakeDamage(10);
+        }
+    }
+
+    public void TakeDamage(int damage)
+    {
+        Hp -= damage;
+    }
+
+    public void addHp(int hp)
+    {
+        Hp += hp;
+    }
 
     private void OnEnable()
     {
@@ -37,7 +69,7 @@ public class Tank : MonoBehaviour
 
             yield return null;
         }
-        
+
         GamePanelLogic.Instance.onFireButtonClicked += Fire;
     }
 
