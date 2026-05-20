@@ -24,13 +24,45 @@ public class Tank : MonoBehaviour
         }
     }
 
+    Quaternion rotation;
+    public float rotateSpeed = 10f;
+    public float moveSpeed = 5f;
+
     private void Update()
     {
         if (Input.GetMouseButtonDown(1))
         {
             TakeDamage(10);
         }
+        
+
+        
+        if (isMoving)
+        {
+            transform.Translate(Vector3.forward * (moveSpeed * Time.deltaTime));
+            Debug.DrawRay(this.transform.position, mouseDirection * 100, Color.red);
+            rotation = Quaternion.LookRotation(mouseDirection);
+            this.transform.rotation = Quaternion.Slerp(this.transform.rotation, rotation, rotateSpeed * Time.deltaTime);
+        }
     }
+
+
+    public float speed = 5;
+    bool isMoving = false;
+    private Vector3 mouseDirection = Vector3.zero;
+
+    private void OnDragControllerCore(Vector2 inMouseDireaction)
+    {
+        mouseDirection.x = inMouseDireaction.x;
+        mouseDirection.z = inMouseDireaction.y;
+        isMoving = true;
+    }
+
+    private void OnEndDragControllerCore()
+    {
+        isMoving = false;
+    }
+
 
     public void TakeDamage(int damage)
     {
@@ -47,6 +79,8 @@ public class Tank : MonoBehaviour
         if (GamePanelLogic.Instance != null)
         {
             GamePanelLogic.Instance.onFireButtonClicked += Fire;
+            GamePanelLogic.Instance.onDragControllerCore += OnDragControllerCore;
+            GamePanelLogic.Instance.onEndDragControllerCore += OnEndDragControllerCore;
         }
         else
         {
@@ -71,6 +105,8 @@ public class Tank : MonoBehaviour
         }
 
         GamePanelLogic.Instance.onFireButtonClicked += Fire;
+        GamePanelLogic.Instance.onDragControllerCore += OnDragControllerCore;
+        GamePanelLogic.Instance.onEndDragControllerCore += OnEndDragControllerCore;
     }
 
     public void Fire()
@@ -79,11 +115,14 @@ public class Tank : MonoBehaviour
         AudioManager.Instance.PlaySound(fireSound);
     }
 
+
     private void OnDisable()
     {
         if (GamePanelLogic.Instance != null)
         {
             GamePanelLogic.Instance.onFireButtonClicked -= Fire;
+            GamePanelLogic.Instance.onDragControllerCore -= OnDragControllerCore;
+            GamePanelLogic.Instance.onEndDragControllerCore -= OnEndDragControllerCore;
         }
     }
 }

@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using DG.Tweening;
 using TMPro;
 using UnityEngine;
 using UnityEngine.Events;
@@ -33,13 +34,18 @@ public class GamePanelLogic : MonoBehaviour
 
 
     public Light mainLight;
+    public Camera UICamera;
 
     public UnityAction onFireButtonClicked;
     public UnityAction<bool> onMusicToggleChanged;
 
     public Tank tank;
-    public EventTrigger testTrigger;
-    private EventTrigger.Entry upEntry;
+
+    public RectTransform controllerArea;
+    public RectTransform controllerCore;
+    public EventTrigger controllerTrigger;
+    private EventTrigger.Entry controllerDragEntry = new EventTrigger.Entry();
+    private EventTrigger.Entry controllerEndDragEntry = new EventTrigger.Entry();
 
 
     private void Awake()
@@ -58,10 +64,13 @@ public class GamePanelLogic : MonoBehaviour
     private void FirstInit()
     {
         playerName.SetText(GameData.PlayerName);
-        musicSlider.value = GameData.MusicVolume; 
-        upEntry = new EventTrigger.Entry();
-        upEntry.eventID = EventTriggerType.PointerUp;
-        upEntry.callback.AddListener(OnTestTriggerUp);
+        musicSlider.value = GameData.MusicVolume;
+
+        controllerDragEntry.eventID = EventTriggerType.Drag;
+        controllerDragEntry.callback.AddListener(OnDragControllerCore);
+
+        controllerEndDragEntry.eventID = EventTriggerType.EndDrag;
+        controllerEndDragEntry.callback.AddListener(OnEndDragControllerCore);
     }
 
     private void OnEnable()
@@ -76,9 +85,8 @@ public class GamePanelLogic : MonoBehaviour
         tank.onHpChange += OnHpChange;
         holdPressLogic.onPointerUp += OnPointerUp;
         holdPressLogic.onPointerDown += OnPointerDown;
-
-
-        testTrigger.triggers.Add(upEntry);
+        controllerTrigger.triggers.Add(controllerDragEntry);
+        controllerTrigger.triggers.Add(controllerEndDragEntry);
     }
 
     private void OnDisable()
@@ -93,14 +101,58 @@ public class GamePanelLogic : MonoBehaviour
         tank.onHpChange -= OnHpChange;
         holdPressLogic.onPointerUp -= OnPointerUp;
         holdPressLogic.onPointerDown -= OnPointerDown;
-        testTrigger.triggers.Remove(upEntry);
+        controllerTrigger.triggers.Remove(controllerDragEntry);
+        controllerTrigger.triggers.Remove(controllerEndDragEntry);
     }
+
+    private Vector2 offsetValue;
+
+    private float areaR;
+    Vector2 mousePosition = Vector2.zero;
+    Vector2 mouseDirection = Vector2.zero;
+
+    public event UnityAction<Vector2> onDragControllerCore;
+    public event UnityAction onEndDragControllerCore;
+
+    public void OnDragControllerCore(BaseEventData inEventData)
+    {
+        var eventData = inEventData as PointerEventData;
+        areaR = controllerArea.rect.width / 2;
+        RectTransformUtility.ScreenPointToLocalPointInRectangle(controllerArea, Input.mousePosition, eventData.pressEventCamera, out mousePosition);
+
+        if (mousePosition.magnitude < areaR)
+        {
+            controllerCore.anchoredPosition = mousePosition;
+        }
+        else
+        {
+            controllerCore.anchoredPosition = mousePosition.normalized * areaR;
+        }
+
+        mouseDirection = mousePosition.normalized;
+        onDragControllerCore?.Invoke(mouseDirection);
+    }
+
+    public void OnEndDragControllerCore(BaseEventData inEventData)
+    {
+        controllerCore.DOAnchorPos(Vector2.zero, 0.15f).SetEase(Ease.OutQuad);
+        onEndDragControllerCore?.Invoke();
+    }
+
+
+    private void Update()
+    {
+        if (isHold)
+        {
+            allTimer += Time.deltaTime;
+            JudgeHoldTime();
+        }
+    }
+
 
     //用EventTrigger去管理UI对象的交互事件给到外部监听这个交互事件的函数参数是 基类BaseEventData
     //因为StandaloneInputModule给到的数据确实是子类的EventData比如PointerEventData，但包装这个EventData不能直接用PointerEventData
     //不然的话，这个包装就不能装别的了，比如要还装Axis的EventData等等，所以弄个基类作为包装，让调用者自己去转换成需要用的子类型
-
-
     public void OnTestTriggerUp(BaseEventData eventData)
     {
         var eventdata = eventData as PointerEventData;
@@ -127,14 +179,6 @@ public class GamePanelLogic : MonoBehaviour
         image.fillAmount = 0;
     }
 
-    private void Update()
-    {
-        if (isHold)
-        {
-            allTimer += Time.deltaTime;
-            JudgeHoldTime();
-        }
-    }
 
     private void JudgeHoldTime()
     {
